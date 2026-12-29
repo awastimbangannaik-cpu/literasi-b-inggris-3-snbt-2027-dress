@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-reading: "Source Serif 4", ui-serif, Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --wave-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes mechanical-wave-rotate {
+  to {
+    --wave-angle: 360deg;
+  }
+}
+
+@keyframes cover-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --canvas-bg: #040914;
+  --surface-primary: #091326;
+  --surface-elevated: #0d1b36;
+  --surface-border: rgba(148, 163, 184, 0.16);
+  --accent-cyan: #22d3ee;
+  --accent-blue: #3b82f6;
+  --accent-gold: #e6b84c;
+}
+
+html {
+  font-family: var(--font-display);
+  background-color: var(--canvas-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(37, 99, 235, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(6, 182, 212, 0.11), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(212, 175, 55, 0.06), transparent 60%),
+    #040914;
+  min-height: 100vh;
+}
+
+/* Mechanical Neon Light Wave around every question card */
+.neon-wave-card {
+  position: relative;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(11, 22, 44, 0.96) 0%, rgba(8, 16, 33, 0.98) 100%);
+  box-shadow:
+    0 10px 30px rgba(2, 6, 23, 0.55),
+    0 0 22px rgba(34, 211, 238, 0.08);
+  isolation: isolate;
+}
+
+.neon-wave-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--wave-angle),
+    rgba(34, 211, 238, 0.16) 0deg,
+    rgba(59, 130, 246, 0.9) 55deg,
+    rgba(34, 211, 238, 1) 95deg,
+    rgba(230, 184, 76, 0.95) 138deg,
+    rgba(34, 211, 238, 0.12) 190deg,
+    rgba(99, 102, 241, 0.78) 250deg,
+    rgba(34, 211, 238, 0.92) 305deg,
+    rgba(56, 189, 248, 0.16) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: mechanical-wave-rotate 8s linear infinite;
+  z-index: 2;
+}
+
+.neon-wave-card-gold {
+  box-shadow:
+    0 10px 30px rgba(2, 6, 23, 0.55),
+    0 0 24px rgba(230, 184, 76, 0.1);
+}
+
+.neon-wave-card-gold::before {
+  background: conic-gradient(
+    from var(--wave-angle),
+    rgba(230, 184, 76, 0.2) 0deg,
+    rgba(245, 197, 66, 0.98) 70deg,
+    rgba(34, 211, 238, 0.95) 125deg,
+    rgba(59, 130, 246, 0.72) 170deg,
+    rgba(230, 184, 76, 0.14) 220deg,
+    rgba(56, 189, 248, 0.82) 295deg,
+    rgba(230, 184, 76, 0.95) 340deg,
+    rgba(230, 184, 76, 0.2) 360deg
+  );
+}
+
+.neon-wave-delay-1::before {
+  animation-delay: -2s;
+}
+
+.neon-wave-delay-2::before {
+  animation-delay: -4s;
+}
+
+.neon-wave-delay-3::before {
+  animation-delay: -6s;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cover-float {
+  animation: cover-float 7s ease-in-out infinite;
+}
+
+/* Clean custom scrollbar for long stimulus passages */
+.reading-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.32) rgba(15, 23, 42, 0.35);
+}
+
+.reading-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.reading-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: 999px;
+}
+
+.reading-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.32);
+  border-radius: 999px;
+}
+
+.reading-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+/* Tabular numerals helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reading prose measure and balance */
+.reading-prose {
+  font-family: var(--font-reading);
+  line-height: 1.78;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Accessibility: honor reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .neon-wave-card::before,
+  .neon-wave-card::after,
+  .animate-fade-in-up,
+  .animate-cover-float {
+    animation: none !important;
+  }
+}
+
+/* Responsive readability scaling for 75-inch Interactive Flat Panels / 4K */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
